@@ -6,12 +6,11 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const NAME = 'Michael Murphy';
 const INTRO =
-  'Independent software engineer and part-time GNU/Linux enthusiast. I build tools for coding agents, and run my homelab and Mac from code.';
+  'Independent software engineer and part-time GNU/Linux enthusiast. In my spare time I build tools for coding agents, and run my homelab and Mac from Nix.';
 const SITE = 'https://mich-murphy.com';
 const LINKS = [
   ['site', 'mich-murphy.com', SITE],
   ['linkedin', 'michael-murphy-data', 'https://www.linkedin.com/in/michael-murphy-data/'],
-  ['feed', 'atom.xml', `${SITE}/atom.xml`],
 ];
 
 // GitHub's README column on a desktop, and on a 390px phone
