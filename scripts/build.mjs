@@ -44,6 +44,13 @@ function wrap(text, max) {
   return lines;
 }
 
+// The narrowest wrap that adds no lines, so the last line is never a lone word
+function balance(text, max) {
+  const count = wrap(text, max).length;
+  while (wrap(text, max - 1).length === count) max--;
+  return wrap(text, max);
+}
+
 const text = (x, y, size, cls, s) => `<text x="${x}" y="${y}" font-size="${size}" class="${cls}">${esc(s)}</text>`;
 const rect = (x, y, w, h, fill = 'class="f"') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${fill}/>`;
 
@@ -87,7 +94,7 @@ ${body}</svg>
 // Each part returns its height and body for the wide or narrow layout
 const intro = (layout) => {
   const narrow = layout === 'narrow';
-  const lines = wrap(INTRO, narrow ? 27 : 52);
+  const lines = balance(INTRO, narrow ? 27 : 60);
   const [x, y, size, lead] = narrow ? [15, 90, 14, 21] : [84, 44, 15, 24];
   const h = Math.ceil(((narrow ? 74 : 26) + lines.length * lead + 24) / 4) * 4;
   return [h, box(WIDTH[layout], h, { legend: NAME, bottom: true }) + (narrow ? mark(15, 28, 2) : mark(20, 30, 3)) +
